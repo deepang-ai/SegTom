@@ -255,12 +255,8 @@ class SegTom(nn.Module):
             stride=strides[1],
         )
 
-        if self._coord:
-            num_channel_coord = 3
-        else:
-            num_channel_coord = 0
         self.conv9 = SegTomBlock(
-            channels[0] + channels[1] + num_channel_coord,
+            channels[0] + channels[1],
             channels[0],
             2,
             kernel_size=3,

@@ -2,7 +2,7 @@ from typing import List, Tuple, Union
 import torch
 from torch import nn
 from nnunetv2.training.nnUNetTrainer.nnUNetTrainer import nnUNetTrainer
-from nnUNet.nnunetv2.nets.SegTom import SegTom
+from nnunetv2.nets.SegTom import SegTom
 
 
 class SegTom_128Trainer(nnUNetTrainer):
@@ -16,6 +16,7 @@ class SegTom_128Trainer(nnUNetTrainer):
     ):
         super().__init__(plans, configuration, fold, dataset_json, device)
         self.enable_deep_supervision = False
+        self.set_deep_supervision_enabled = lambda enabled: None
 
     def build_network_architecture(
         self,
@@ -30,7 +31,7 @@ class SegTom_128Trainer(nnUNetTrainer):
             in_channels=num_input_channels,
             out_channels=num_output_channels,
         )
-        self.configuration_manager.patch_size = (128, 128, 128)
+        self.configuration_manager.configuration["patch_size"] = (128, 128, 128)
         return model
 
 
@@ -45,6 +46,7 @@ class SegTom_96Trainer(nnUNetTrainer):
     ):
         super().__init__(plans, configuration, fold, dataset_json, device)
         self.enable_deep_supervision = False
+        self.set_deep_supervision_enabled = lambda enabled: None
 
     def build_network_architecture(
         self,
@@ -59,5 +61,5 @@ class SegTom_96Trainer(nnUNetTrainer):
             in_channels=num_input_channels,
             out_channels=num_output_channels,
         )
-        self.configuration_manager.patch_size = (96, 96, 96)
+        self.configuration_manager.configuration["patch_size"] = (96, 96, 96)
         return model
